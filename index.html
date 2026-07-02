@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart-Eater | Edukasi Gizi Berbasis Web</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-peach: #ffb399;
+            --nav-dark: #1a1a1a;
+            --text-dark: #333;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-peach);
+            color: var(--text-dark);
+        }
+
+        /* Navigasi Utama */
+        nav {
+            background-color: var(--nav-dark);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links li { margin: 5px 15px; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ccc;
+            font-size: 13px;
+            font-weight: 400;
+            transition: 0.3s;
+            text-transform: capitalize;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #3498db;
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Teks Berjalan */
+        .welcome-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        /* Grid Menu Utama */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .menu-item { text-align: center; }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        .card img {
+            max-width: 65%;
+            max-height: 65%;
+            object-fit: contain;
+        }
+
+        .menu-title {
+            margin-top: 15px;
+            font-weight: 700;
+            font-size: 18px;
+            color: #2c3e50;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="Pengertian.html">Pengertian</a></li>
+        <li><a href="Penyebab.html">Penyebab</a></li>
+        <li><a href="Dampak.html">Dampak</a></li>
+        <li><a href="Pencegahan.html">Pencegahan</a></li>
+        <li><a href="Modul.html">Modul Digital</a></li>
+        <li><a href="Evaluasi.html">Kuis interaktif</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    
+    <marquee class="welcome-text">
+        Hallo !!! sobat remaja selamat datang di web
+    </marquee>
+    
+    <div class="menu-grid">
+        <div class="menu-item" onclick="location.href='Pengertian.html'">
+            <div class="card">
+                <img src="pengertian.png" alt="Materi Gizi">
+            </div>
+            <div class="menu-title">Pengertian</div>
+        </div>
+        
+        <div class="menu-item" onclick="location.href='Penyebab.html'">
+            <div class="card">
+                <img src="penyebab.png" alt="Penyebab Obesitas">
+            </div>
+            <div class="menu-title">Penyebab</div>
+        </div>
+        
+        <div class="menu-item" onclick="location.href='Dampak.html'">
+            <div class="card">
+                <img src="Dampak.png" alt="Dampak Kesehatan">
+            </div>
+            <div class="menu-title">Dampak</div>
+        </div>
+
+        <div class="menu-item" onclick="location.href='Pencegahan.html'">
+            <div class="card">
+                <img src="Pencegahan.png" alt="Pencegahan Obesitas">
+            </div>
+            <div class="menu-title">Pencegahan</div>
+        </div>
+
+        <div class="menu-item" onclick="location.href='Modul.html'">
+            <div class="card">
+                <img src="Modul_digital.png" alt="Modul Digital">
+            </div>
+            <div class="menu-title">Modul Digital</div>
+        </div>
+        
+        <div class="menu-item" onclick="location.href='Evaluasi.html'">
+            <div class="card">
+                <img src="kuis.png" alt="Kuis Interaktif">
+            </div>
+            <div class="menu-title">Kuis</div>
+        </div>
+    </div>
+
+</div>
+
+<footer style="text-align: center; padding: 20px; color: #555; font-size: 12px;">
+    &copy; 2026 Smart-Eater | Pengaruh Edukasi Gizi Berbasis Web
+</footer>
+
+</body>
+</html>

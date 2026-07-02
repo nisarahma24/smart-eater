@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Digital | Smart-Eater</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #d32f2f;
+            --bg-soft: #fff5ee;
+            --text-dark: #37474f;
+            --nav-dark: #1a1a1a;
+        }
+
+        body { font-family: 'Open Sans', sans-serif; line-height: 1.6; margin: 0; background-color: var(--bg-soft); color: var(--text-dark); }
+
+        /* Navigasi */
+        nav { background-color: var(--nav-dark); padding: 15px 20px; display: flex; justify-content: center; position: sticky; top: 0; z-index: 1000; }
+        .nav-links { list-style: none; display: flex; margin: 0; padding: 0; flex-wrap: wrap; justify-content: center; }
+        .nav-links li { margin: 5px 15px; }
+        .nav-links a { text-decoration: none; color: #ccc; font-size: 13px; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #3498db; }
+
+        /* Kontainer Utama */
+        .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        h1 { color: var(--primary-red); text-align: center; margin-bottom: 40px; }
+
+        /* Grid Modul */
+        .module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .module-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; }
+        
+        /* Pengaturan Gambar Agar Tidak Terpotong */
+        .book-cover { 
+            width: 100%; 
+            height: 250px; 
+            object-fit: contain; /* Gambar akan menyesuaikan seluruhnya di dalam kotak */
+            background-color: #f9f9f9; /* Warna latar jika ada ruang kosong */
+            margin-bottom: 15px; 
+            border-radius: 5px; 
+        }
+
+        .btn-download { display: inline-block; margin-top: 20px; padding: 10px 20px; background-color: var(--primary-red); color: white; text-decoration: none; border-radius: 5px; font-weight: 600; text-align: center; }
+        .btn-download:hover { background-color: #b71c1c; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="Pengertian.html">Pengertian</a></li>
+        <li><a href="Penyebab.html">Penyebab</a></li>
+        <li><a href="Dampak.html">Dampak</a></li>
+        <li><a href="Pencegahan.html">Pencegahan</a></li>
+        <li><a href="Modul.html" class="active">Modul Digital</a></li>
+        <li><a href="Evaluasi.html">Kuis interaktif</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <h1>Pustaka Modul Digital</h1>
+    <div class="module-grid">
+        
+        <div class="module-card">
+            <div>
+                <img src="sampul.png" alt="Cover Pedoman Jajanan Sehat" class="book-cover">
+                <h2>Pedoman Jajanan Sehat</h2>
+                <p>Panduan penting untuk memilih jajanan yang aman, bergizi, dan bebas dari bahaya bahan kimia bagi anak-anak.</p>
+            </div>
+            <a href="pedoman_jajanan.pdf" download class="btn-download">Download PDF</a>
+        </div>
+
+        <div class="module-card">
+            <div>
+                <img src="cover2.jpeg" alt="Cover Panduan Gizi Seimbang" class="book-cover">
+                <h2>Panduan Gizi Seimbang</h2>
+                <p>Panduan komprehensif mengenai komposisi nutrisi ideal dan pola makan sehat.</p>
+            </div>
+            <a href="https://books.google.co.id/books?id=ubqIEQAAQBAJ" target="_blank" class="btn-download">Baca di Google Books</a>
+        </div>
+
+</body>
+</html>

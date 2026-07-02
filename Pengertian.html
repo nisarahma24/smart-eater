@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengertian | Smart-Eater</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --nav-dark: #1a1a1a;
+            --bg-soft: #fff5ee;
+            --primary-orange: #bf360c;
+            --active-blue: #3498db;
+        }
+
+        body { font-family: 'Open Sans', sans-serif; background-color: var(--bg-soft); color: #37474f; margin: 0; }
+
+        /* Navigasi */
+        nav { background-color: var(--nav-dark); padding: 15px 20px; display: flex; justify-content: center; position: sticky; top: 0; z-index: 1000; }
+        .nav-links { list-style: none; display: flex; margin: 0; padding: 0; flex-wrap: wrap; justify-content: center; }
+        .nav-links li { margin: 5px 15px; }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #ccc;
+            font-size: 13px;
+            font-weight: 400;
+            transition: 0.3s;
+            text-transform: capitalize;
+        }
+
+        /* Kode agar menu menyala biru */
+        .nav-links a:hover, 
+        .nav-links a.active {
+            color: var(--active-blue) !important;
+        }
+
+        /* Konten */
+        .container { max-width: 900px; margin: 40px auto; padding: 20px; background: white; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { color: var(--primary-orange); border-bottom: 3px solid var(--primary-orange); padding-bottom: 10px; }
+        
+        .content-wrapper { display: flex; align-items: flex-start; gap: 25px; margin-top: 25px; }
+        .content-wrapper img { width: 300px; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.15); flex-shrink: 0; }
+        .text-content { line-height: 1.7; text-align: justify; }
+        
+        @media (max-width: 768px) {
+            .content-wrapper { flex-direction: column; }
+            .content-wrapper img { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <ul class="nav-links">
+         <li><a href="index.html">Home</a></li>
+         <!-- class="active" diletakkan di sini agar menyala biru -->
+         <li><a href="Pengertian.html" class="active">Pengertian</a></li>
+         <li><a href="Penyebab.html">Penyebab</a></li>
+         <li><a href="Dampak.html">Dampak</a></li>
+         <li><a href="Pencegahan.html">Pencegahan</a></li>
+         <li><a href="Modul.html">Modul Digital</a></li>
+         <li><a href="Evaluasi.html">Kuis interaktif</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <h1>Apa Itu Jajanan Tinggi Lemak?</h1>
+    
+    <div class="content-wrapper">
+        <img src="jajanan.jpeg" alt="Jajanan Tidak Sehat">
+        
+        <div class="text-content">
+            <p>Makanan jajanan adalah makanan yang banyak ditemukan dipinggir jalan yang dijajakan dalam berbagai bentuk, warna, rasa serta ukuran sehingga menarik minat dan perhatian orang untuk membelinya.</p>
+            
+            <p>Jajanan tinggi lemak adalah kelompok makanan yang diproses dan disajikan secara cepat, mengandung kalori, lemak jenuh, lemak trans, gula, dan natrium dalam jumlah tinggi, namun miskin serat, vitamin, dan mineral.</p>
+            
+            <p><strong>Contoh jajanan tinggi lemak:</strong> Gorengan (Bakwan, tempe mendoan, dan pisang goreng), Ayam Goreng Tepung, cimol & cireng, sosis bakar atau goreng. Jajanan ini mudah dijumpai, memiliki cita rasa yang disukai, harga terjangkau, dan kemasan praktis — menjadikannya sangat diminati remaja.</p>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <h1>Berapa banyak remaja yang mengalami overweight?</h1>
+    
+    <div class="content-wrapper">
+        <!-- Gambar di Kiri -->
+        <img src="diagram.jpg" alt="Grafik Tren Gizi">
+        
+        <!-- Kalimat Penjelasan di Kanan -->
+        <div class="text-content">
+            <p>Berdasarkan Riskesdas 2018, prevalensi gizi lebih remaja (13–15 tahun) di DIY terdiri dari 12,6% overweight dan 8,0% obesitas.</p>
+            
+            <p>Sedangkan menurut data SKI 2023, sebanyak 18,3% remaja (13-15 tahun) di DI Yogyakarta berstatus overweight dan 7,3% mengalami obesitas.</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bahaya Jajanan Tinggi Lemak | Smart-Eater</title>
+    <style>
+        :root {
+            --primary-orange: #bf360c;
+            --text-dark: #37474f;
+            --bg-soft: #fff5ee;
+            --nav-dark: #1a1a1a;
+        }
+
+        body { font-family: 'Open Sans', sans-serif; line-height: 1.6; margin: 0; background-color: var(--bg-soft); color: var(--text-dark); }
+
+        nav { background-color: var(--nav-dark); padding: 15px 20px; display: flex; justify-content: center; position: sticky; top: 0; z-index: 1000; margin-bottom: 30px; }
+        .nav-links { list-style: none; display: flex; margin: 0; padding: 0; flex-wrap: wrap; justify-content: center; }
+        .nav-links li { margin: 5px 15px; }
+        .nav-links a { text-decoration: none; color: #ccc; font-size: 13px; font-weight: 400; transition: 0.3s; text-transform: capitalize; }
+        .nav-links a:hover, .nav-links a.active { color: #3498db !important; }
+
+        .content-wrapper {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            padding: 20px;
+            align-items: flex-start;
+        }
+
+        .slider-container { flex: 1; min-width: 400px; }
+        .content-side { flex: 1.5; min-width: 300px; }
+
+        .slider-wrapper { position: relative; width: 400px; height: 300px; overflow: hidden; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .slides { display: flex; width: 700%; height: 100%; transition: transform 0.5s ease-in-out; }
+        .slide { width: 400px; height: 300px; }
+        .slide img { width: 100%; height: 100%; object-fit: cover; }
+        input { display: none; }
+
+        .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; padding: 15px; cursor: pointer; z-index: 20; border: none; display: none; }
+        .prev { left: 10px; } 
+        .next { right: 10px; }
+
+        /* Logika slider & navigasi */
+        #s1:checked ~ .slides { transform: translateX(0%); }
+        #s2:checked ~ .slides { transform: translateX(-14.2857%); }
+        #s3:checked ~ .slides { transform: translateX(-28.5714%); }
+        #s4:checked ~ .slides { transform: translateX(-42.8571%); }
+        #s5:checked ~ .slides { transform: translateX(-57.1428%); }
+        #s6:checked ~ .slides { transform: translateX(-71.4285%); }
+        #s7:checked ~ .slides { transform: translateX(-85.7142%); }
+
+        #s1:checked ~ .btn-prev-7, #s1:checked ~ .btn-next-2 { display: block; }
+        #s2:checked ~ .btn-prev-1, #s2:checked ~ .btn-next-3 { display: block; }
+        #s3:checked ~ .btn-prev-2, #s3:checked ~ .btn-next-4 { display: block; }
+        #s4:checked ~ .btn-prev-3, #s4:checked ~ .btn-next-5 { display: block; }
+        #s5:checked ~ .btn-prev-4, #s5:checked ~ .btn-next-6 { display: block; }
+        #s6:checked ~ .btn-prev-5, #s6:checked ~ .btn-next-7 { display: block; }
+        #s7:checked ~ .btn-prev-6, #s7:checked ~ .btn-next-1 { display: block; }
+
+        h1 { color: var(--primary-orange); border-bottom: 3px solid var(--primary-orange); padding-bottom: 10px; }
+        h2 { color: #e64a19; margin-top: 30px; border-left: 5px solid #e64a19; padding-left: 15px; font-size: 20px; }
+
+        @media (max-width: 900px) {
+            .content-wrapper { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <ul class="nav-links">
+         <li><a href="index.html">Home</a></li>
+         <li><a href="Pengertian.html">Pengertian</a></li>
+         <li><a href="Penyebab.html">Penyebab</a></li>
+         <li><a href="Dampak.html" class="active">Dampak</a></li>
+         <li><a href="Pencegahan.html">Pencegahan</a></li>
+         <li><a href="Modul.html">Modul Digital</a></li>
+         <li><a href="Evaluasi.html">Kuis interaktif</a></li>
+    </ul>
+</nav>
+
+<div class="content-wrapper">
+    <!-- Bagian Kiri: Slider -->
+    <div class="slider-container">
+        <div class="slider-wrapper">
+            <input type="radio" name="s" id="s1" checked>
+            <input type="radio" name="s" id="s2">
+            <input type="radio" name="s" id="s3">
+            <input type="radio" name="s" id="s4">
+            <input type="radio" name="s" id="s5">
+            <input type="radio" name="s" id="s6">
+            <input type="radio" name="s" id="s7">
+
+            <div class="slides">
+                <div class="slide"><img src="kolestrol.jpg" alt="Kolesterol"></div>
+                <div class="slide"><img src="diabetes.jpg" alt="Diabetes"></div>
+                <div class="slide"><img src="gangguanjantung.jpeg" alt="Jantung"></div>
+                <div class="slide"><img src="gangguanpernapasan.jpg" alt="Pernapasan"></div>
+                <div class="slide"><img src="nyerisendi.jpg" alt="Sendi"></div>
+                <div class="slide"><img src="bully.jpeg" alt="Bullying"></div>
+                <div class="slide"><img src="mental.jpg" alt="Mental"></div>
+            </div>
+
+            <label for="s7" class="nav-btn prev btn-prev-7">❮</label>
+            <label for="s1" class="nav-btn prev btn-prev-1">❮</label>
+            <label for="s2" class="nav-btn prev btn-prev-2">❮</label>
+            <label for="s3" class="nav-btn prev btn-prev-3">❮</label>
+            <label for="s4" class="nav-btn prev btn-prev-4">❮</label>
+            <label for="s5" class="nav-btn prev btn-prev-5">❮</label>
+            <label for="s6" class="nav-btn prev btn-prev-6">❮</label>
+
+            <label for="s2" class="nav-btn next btn-next-2">❯</label>
+            <label for="s3" class="nav-btn next btn-next-3">❯</label>
+            <label for="s4" class="nav-btn next btn-next-4">❯</label>
+            <label for="s5" class="nav-btn next btn-next-5">❯</label>
+            <label for="s6" class="nav-btn next btn-next-6">❯</label>
+            <label for="s7" class="nav-btn next btn-next-7">❯</label>
+            <label for="s1" class="nav-btn next btn-next-1">❯</label>
+        </div>
+    </div>
+
+    <!-- Bagian Kanan: Teks -->
+    <div class="content-side">
+        <h1>Bahaya Jajanan Tinggi Lemak</h1>
+        <p><strong>Kaya Lemak Jahat:</strong> Mengandung lemak jenuh dan lemak trans yang menaikkan kolesterol jahat (LDL) serta menurunkan kolesterol baik (HDL).</p>
+        <p><strong>Sulit Diurai Tubuh:</strong> Lemak trans dari makanan seperti kentang goreng, ayam goreng, dan donat lebih mudah menumpuk menjadi jaringan lemak.</p>
+        <p><strong>Memicu Defisiensi Zat Gizi:</strong> Pola makan tinggi kalori tetapi rendah nutrisi membuat remaja kekurangan vitamin dan mineral penting untuk tumbuh kembang.</p>
+        <p><strong>Ketidakseimbangan Energi:</strong> Tingginya kalori, gula, dan natrium menjadi pemicu utama melonjaknya berat badan.</p>
+
+        <h2>Dampak Obesitas bagi Kesehatan Fisik</h2>
+        <ul>
+            <li><strong>Diabetes Melitus Tipe 2:</strong> Terjadi akibat resistensi insulin, di mana tubuh gagal mengatur kadar gula darah dengan efektif.</li>
+            <li><strong>Gangguan Jantung & Hipertensi:</strong> Tekanan darah tinggi sejak muda yang memicu risiko stroke dan penyakit jantung di masa depan.</li>
+            <li><strong>Gangguan Pernapasan (Sleep Apnea):</strong> Timbunan lemak di saluran napas menyebabkan sesak saat tidur, membuat tubuh mudah lelah dan menurunkan konsentrasi belajar.</li>
+            <li><strong>Nyeri Sendi & Tulang:</strong> Beban berlebih menekan sistem muskuloskeletal, memicu nyeri sendi serta gangguan pertumbuhan.</li>
+            <li><strong>Ketidakseimbangan Hormon:</strong>
+                <ul>
+                    <li>Remaja Perempuan: Memicu gangguan siklus menstruasi.</li>
+                    <li>Remaja Laki-laki: Menurunkan kadar hormon testosteron yang menghambat perkembangan seksual serta menurunkan energi.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h2>Dampak Psikologis & Sosial</h2>
+        <ul>
+            <li><strong>Rentan Mengalami Bullying:</strong> Remaja dengan obesitas sering merasa dibedakan atau dijauhi oleh kelompok sebayanya.</li>
+            <li><strong>Gangguan Mental:</strong> Munculnya rasa putus asa, mudah tersinggung, dan merasa tersisih akibat tekanan sosial lingkungan sekitar.</li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>

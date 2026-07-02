@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Edukasi: Ayo Pilih Makanan Sehat!</title>
+    <style>
+        body { font-family: 'Comic Sans MS', cursive, sans-serif; text-align: center; background: linear-gradient(135deg, #e0f7fa 0%, #80deea 100%); margin: 0; padding: 20px; min-height: 100vh; }
+        h1 { color: #006064; }
+        #score-board { font-size: 1.5em; font-weight: bold; margin-bottom: 20px; color: #004d40; }
+        #game-area { display: flex; justify-content: center; align-items: flex-start; gap: 30px; margin-top: 20px; }
+        
+        .box { width: 180px; height: 180px; border: 5px solid; border-radius: 20px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.8); font-weight: bold; }
+        #keranjang-sehat { border-color: #2e7d32; color: #1b5e20; }
+        #tempat-sampah { border-color: #c62828; color: #b71c1c; }
+        
+        #makanan-list { width: 400px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; background: #cfd8dc; padding: 15px; border-radius: 15px; }
+        .food { width: 70px; height: 70px; cursor: grab; border-radius: 10px; background: white; border: 2px solid #90a4ae; object-fit: contain; }
+        
+        #pesan-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; justify-content: center; align-items: center; z-index: 1000; }
+        #pesan-box { background: white; padding: 30px; border-radius: 20px; max-width: 400px; }
+    </style>
+</head>
+<body>
+
+    <h1>Ayo Pilah Makananmu!</h1>
+    <div id="score-board">Skor: <span id="skor">0</span> | Nyawa: <span id="nyawa">❤️ ❤️ ❤️</span></div>
+
+    <div id="game-area">
+        <div id="keranjang-sehat" class="box" ondrop="drop(event)" ondragover="allowDrop(event)">Keranjang Sehat</div>
+        
+        <div id="makanan-list">
+            <img src="images/apel.jpeg" class="food" draggable="true" ondragstart="drag(event)" id="mkn-apel" data-type="sehat" alt="Apel">
+            <img src="images/brokoli.jpeg" class="food" draggable="true" ondragstart="drag(event)" id="mkn-brokoli" data-type="sehat" alt="Brokoli">
+            <img src="images/ikan.jpeg" class="food" draggable="true" ondragstart="drag(event)" id="mkn-ikan" data-type="sehat" alt="Ikan">
+            <img src="images/pisang.jpeg" class="food" draggable="true" ondragstart="drag(event)" id="mkn-pisang" data-type="sehat" alt="Pisang">
+            <img src="images/telur.jpeg" class="food" draggable="true" ondragstart="drag(event)" id="mkn-telur" data-type="sehat" alt="Telur Rebus">
+            <img src="images/wortel.jpeg" class="food" draggable="true" ondragstart="drag(event)" id="mkn-wortel" data-type="sehat" alt="Wortel">
+            <img src="images/kacang.jpeg" class="food" draggable="true" ondragstart="drag(event)" id="mkn-kacang" data-type="sehat" alt="Kacang-kacangan">
+            <img src="images/bayam.jpeg" class="food" draggable="true" ondragstart="drag(event)" id="mkn-bayam" data-type="sehat" alt="Bayam">
+
+            <img src="images/kentanggoreng.jpeg" class="food" draggable="true" ondragstart="drag(event)" id="mkn-kentang" data-type="sampah" alt="Kentang Goreng">
+            <img src="images/donat.jpeg" class="food" draggable="true" ondragstart="drag(event)" id="mkn-donat" data-type="sampah" alt="Donat Coklat">
+            <img src="images/minuman-soda.jpeg" class="food" draggable="true" ondragstart="drag(event)" id="mkn-soda" data-type="sampah" alt="Minuman Bersoda">
+            <img src="images/keripik-kemasan.jpeg" class="food" draggable="true" ondragstart="drag(event)" id="mkn-keripik" data-type="sampah" alt="Keripik Kemasan">
+            <img src="images/burger.jpeg" class="food" draggable="true" ondragstart="drag(event)" id="mkn-burger" data-type="sampah" alt="Burger">
+            <img src="images/permen.jpeg" class="food" draggable="true" ondragstart="drag(event)" id="mkn-permen" data-type="sampah" alt="Permen Warna-warni">
+            <img src="images/pizza.jpeg" class="food" draggable="true" ondragstart="drag(event)" id="mkn-pizza" data-type="sampah" alt="Pizza">
+            <img src="images/es-krim.jpeg" class="food" draggable="true" ondragstart="drag(event)" id="mkn-eskrim" data-type="sampah" alt="Es Krim Cone">
+            <img src="images/coklat.jpeg" class="food" draggable="true" ondragstart="drag(event)" id="mkn-coklat" data-type="sampah" alt="Coklat Batangan">
+            <img src="images/boba.jpeg" class="food" draggable="true" ondragstart="drag(event)" id="mkn-boba" data-type="sampah" alt="Minuman Boba">
+        </div>
+
+        <div id="tempat-sampah" class="box" ondrop="drop(event)" ondragover="allowDrop(event)">Tempat Sampah</div>
+    </div>
+
+    <div id="pesan-overlay"><div id="pesan-box"><p id="pesan-teks"></p><button onclick="tutupPesan()">Lanjut Belajar</button></div></div>
+
+    <a href="Evaluasi.html" class="back-link">← Kembali ke Menu Evaluasi</a>
+    
+    <script>
+        let skor = 0;
+        let nyawa = 3;
+
+        function allowDrop(e) { e.preventDefault(); }
+        function drag(e) { e.dataTransfer.setData("text", e.target.id); }
+
+        function drop(e) {
+            e.preventDefault();
+            const id = e.dataTransfer.getData("text");
+            const item = document.getElementById(id);
+            const target = e.target.closest('.box').id; // Menggunakan closest agar drop lebih akurat
+            const type = item.getAttribute('data-type');
+            const name = item.getAttribute('alt');
+
+            if (type === 'sehat' && target === 'keranjang-sehat') {
+                skor += 10;
+                document.getElementById('skor').innerText = skor;
+                item.style.display = 'none';
+                tampilkanPesan("Pilihan yang hebat! " + name + " sangat baik untuk tubuhmu.");
+            } else if (type === 'sampah' && target === 'tempat-sampah') {
+                skor += 10;
+                document.getElementById('skor').innerText = skor;
+                item.style.display = 'none';
+                tampilkanPesan("Langkah yang tepat! " + name + " memang sebaiknya dibatasi.");
+            } else {
+                nyawa -= 1;
+                updateNyawa();
+                let pesan = (type === 'sehat') ? "Sayang sekali! " + name + " itu sehat, seharusnya ditaruh di Keranjang Sehat!" : "Waduh! " + name + " itu kurang baik, seharusnya ditaruh di Tempat Sampah.";
+                tampilkanPesan(pesan);
+                
+                if (nyawa <= 0) { 
+                    alert("Game Over! Skor akhir: " + skor); 
+                    location.reload(); 
+                }
+            }
+        }
+
+        function updateNyawa() {
+            document.getElementById('nyawa').innerText = '❤️ '.repeat(nyawa);
+        }
+
+        function tampilkanPesan(txt) {
+            document.getElementById('pesan-teks').innerText = txt;
+            document.getElementById('pesan-overlay').style.display = 'flex';
+        }
+
+        function tutupPesan() { document.getElementById('pesan-overlay').style.display = 'none'; }
+    </script>
+</body>
+</html>

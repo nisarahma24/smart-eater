@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Gizi Interaktif | Smart-Eater</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #d32f2f;
+            --bg-soft: #fff5ee;
+            --text-dark: #37474f;
+            --nav-dark: #1a1a1a;
+            --success-green: #2e7d32;
+        }
+
+        body { 
+            font-family: 'Open Sans', sans-serif; 
+            background-color: var(--bg-soft); 
+            color: var(--text-dark); 
+            margin: 0; 
+            padding: 0;
+        }
+
+        nav {
+            background-color: var(--nav-dark);
+            padding: 15px 20px;
+            color: white;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        h1, h2, h3 { color: var(--primary-red); text-align: center; }
+        h2 { border-bottom: 2px solid var(--bg-soft); padding-bottom: 10px; margin-top: 40px; }
+        
+        .p-desc { text-align: center; color: #555; margin-bottom: 30px; }
+
+        /* Form Identitas */
+        .identity-section {
+            background: #fdfaf7;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-red);
+        }
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label { font-weight: 600; margin-bottom: 5px; }
+        .form-group input, .form-group select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary-red);
+        }
+
+        /* Kuesioner Pengetahuan */
+        .question-block {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+        .question-text { font-weight: 600; margin-bottom: 12px; line-height: 1.5; }
+        .option-label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+        .option-label:hover { background-color: #f5f5f5; }
+        .option-label input { margin-right: 10px; transform: scale(1.1); }
+
+        /* Desain Tombol Sesuai Gambar image_a4231e.png */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #3498db; 
+            color: white;
+            border: none;
+            border-radius: 12px; 
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .btn-submit:hover { 
+            background-color: #2980b9; 
+        }
+        .btn-submit:active {
+            transform: scale(0.99);
+        }
+        .btn-submit:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .back-link:hover { color: var(--primary-red); }
+
+        /* Box Hasil */
+        .result-box {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: #e8f5e9;
+            border-radius: 12px;
+            border: 2px solid #4caf50;
+        }
+        .result-box h3 { color: var(--success-green); margin-top: 0; }
+        .result-item { margin-bottom: 10px; font-size: 15px; }
+    </style>
+</head>
+<body>
+
+<nav>Smart-Eater | Kuesioner Gizi Mandiri</nav>
+
+<div class="container">
+    <h1>Kuesioner Gizi Seimbang</h1>
+    <p class="p-desc">Silakan isi identitas diri dan jawab seluruh pertanyaan di bawah ini dengan jujur.</p>
+
+    <form id="quizForm">
+        <!-- IDENTITAS SISWA -->
+        <div class="identity-section">
+            <h3>Identitas Siswa</h3>
+            <div class="form-group">
+                <label for="nama">Nama Siswa:</label>
+                <input type="text" id="nama" required placeholder="Masukkan nama lengkap">
+            </div>
+            <div class="form-group">
+                <label for="kelas">Kelas / No. Absen:</label>
+                <input type="text" id="kelas" required placeholder="Contoh: 8A / 12">
+            </div>
+            <div class="form-group">
+                <label for="sekolah">Sekolah:</label>
+                <select id="sekolah" required>
+                    <option value="">-- Pilih Sekolah --</option>
+                    <option value="SMP N 1 Gamping">SMP N 1 Gamping</option>
+                    <option value="SMP N 4 Gamping">SMP N 4 Gamping</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- BAGIAN II: KUESIONER PENGETAHUAN -->
+        <h2>BAGIAN II: KUESIONER PENGETAHUAN</h2>
+        <p style="font-size: 14px; color: #666; margin-bottom: 25px;"><strong>Petunjuk Pengisian:</strong> Pilihlah satu jawaban yang paling benar!</p>
+
+        <!-- Soal 1 -->
+        <div class="question-block">
+            <div class="question-text">1. Jajanan tinggi lemak adalah makanan yang mengandung...</div>
+            <label class="option-label"><input type="radio" name="q1" value="0" required> a. Banyak serat dan vitamin</label>
+            <label class="option-label"><input type="radio" name="q1" value="1"> b. Banyak lemak melebihi kebutuhan harian yang dianjurkan</label>
+            <label class="option-label"><input type="radio" name="q1" value="0"> c. Rendah kalori dan tinggi protein</label>
+            <label class="option-label"><input type="radio" name="q1" value="0"> d. Banyak air dan mineral</label>
+        </div>
+
+        <!-- Soal 2 -->
+        <div class="question-block">
+            <div class="question-text">2. Manakah contoh jajanan tinggi lemak yang sering dijual di kantin sekolah?</div>
+            <label class="option-label"><input type="radio" name="q2" value="0" required> a. Buah potong</label>
+            <label class="option-label"><input type="radio" name="q2" value="1"> b. Gorengan (pisang goreng, tahu goreng, bakwan)</label>
+            <label class="option-label"><input type="radio" name="q2" value="0"> c. Susu rendah lemak</label>
+            <label class="option-label"><input type="radio" name="q2" value="0"> d. Roti gandum</label>
+        </div>
+
+        <!-- Soal 3 -->
+        <div class="question-block">
+            <div class="question-text">3. Jenis lemak yang paling banyak terdapat dalam gorengan dan jajanan berminyak adalah...</div>
+            <label class="option-label"><input type="radio" name="q3" value="0" required> a. Lemak tak jenuh ganda (omega-3)</label>
+            <label class="option-label"><input type="radio" name="q3" value="0"> b. Lemak tak jenuh tunggal</label>
+            <label class="option-label"><input type="radio" name="q3" value="1"> c. Lemak jenuh dan lemak trans</label>
+            <label class="option-label"><input type="radio" name="q3" value="0"> d. Fosfolipid</label>
+        </div>
+
+        <!-- Soal 4 -->
+        <div class="question-block">
+            <div class="question-text">4. Berapa batas konsumsi lemak total yang dianjurkan untuk remaja per hari?</div>
+            <label class="option-label"><input type="radio" name="q4" value="0" required> a. Lebih dari 100 gram/hari</label>
+            <label class="option-label"><input type="radio" name="q4" value="0"> b. Kurang dari 10 gram/hari</label>
+            <label class="option-label"><input type="radio" name="q4" value="1"> c. 60–75 gram/hari</label>
+            <label class="option-label"><input type="radio" name="q4" value="0"> d. 200 gram/hari</label>
+        </div>
+
+        <!-- Soal 5 -->
+        <div class="question-block">
+            <div class="question-text">5. Pada label kemasan makanan, informasi kandungan lemak tercantum dalam...</div>
+            <label class="option-label"><input type="radio" name="q5" value="0" required> a. Komposisi bahan</label>
+            <label class="option-label"><input type="radio" name="q5" value="0"> b. Tanggal kadaluarsa</label>
+            <label class="option-label"><input type="radio" name="q5" value="1"> c. Tabel informasi nilai gizi</label>
+            <label class="option-label"><input type="radio" name="q5" value="0"> d. Nama produk</label>
+        </div>
+
+        <!-- Soal 6 -->
+        <div class="question-block">
+            <div class="question-text">6. Konsumsi jajanan tinggi lemak berlebihan jangka panjang paling berisiko menyebabkan...</div>
+            <label class="option-label"><input type="radio" name="q6" value="0" required> a. Stunting (pendek)</label>
+            <label class="option-label"><input type="radio" name="q6" value="0"> b. Anemia (kurang darah)</label>
+            <label class="option-label"><input type="radio" name="q6" value="1"> c. Overweight dan obesitas</label>
+            <label class="option-label"><input type="radio" name="q6" value="0"> d. Kekurangan vitamin C</label>
+        </div>
+
+        <!-- Soal 7 -->
+        <div class="question-block">
+            <div class="question-text">7. Penyakit akibat konsumsi lemak jenuh berlebih dalam jangka panjang adalah...</div>
+            <label class="option-label"><input type="radio" name="q7" value="0" required> a. Diare dan demam</label>
+            <label class="option-label"><input type="radio" name="q7" value="1"> b. Penyakit jantung dan kolesterol tinggi</label>
+            <label class="option-label"><input type="radio" name="q7" value="0"> c. Rabun jauh</label>
+            <label class="option-label"><input type="radio" name="q7" value="0"> d. Karies gigi</label>
+        </div>
+
+        <!-- Soal 8 -->
+        <div class="question-block">
+            <div class="question-text">8. Efek langsung setelah mengonsumsi jajanan berlemak tinggi dalam jumlah banyak adalah...</div>
+            <label class="option-label"><input type="radio" name="q8" value="0" required> a. Tubuh terasa segar dan bersemangat</label>
+            <label class="option-label"><input type="radio" name="q8" value="0"> b. Konsentrasi belajar meningkat</label>
+            <label class="option-label"><input type="radio" name="q8" value="1"> c. Rasa kenyang berlebih, tubuh terasa berat dan lemas</label>
+            <label class="option-label"><input type="radio" name="q8" value="0"> d. Nafsu makan bertambah</label>
+        </div>
+
+        <!-- Soal 9 -->
+        <div class="question-block">
+            <div class="question-text">9. Cara paling tepat membatasi konsumsi jajanan tinggi lemak di sekolah adalah...</div>
+            <label class="option-label"><input type="radio" name="q9" value="0" required> a. Tidak sarapan agar bisa jajan lebih banyak</label>
+            <label class="option-label"><input type="radio" name="q9" value="1"> b. Membawa bekal makanan sehat dari rumah</label>
+            <label class="option-label"><input type="radio" name="q9" value="0"> c. Makan jajanan tinggi lemak setiap hari asal sedikit</label>
+        </div>
+
+        <!-- Soal 10 -->
+        <div class="question-block">
+            <div class="question-text">10. Frekuensi konsumsi jajanan tinggi lemak yang dianjurkan adalah...</div>
+            <label class="option-label"><input type="radio" name="q10" value="0" required> a. Setiap hari, asal porsi kecil</label>
+            <label class="option-label"><input type="radio" name="q10" value="0"> b. 3 kali sehari bersama makan utama</label>
+            <label class="option-label"><input type="radio" name="q10" value="1"> c. Sesekali saja dan tidak menjadi kebiasaan rutin</label>
+            <label class="option-label"><input type="radio" name="q10" value="0"> d. Tidak masalah selama minum air putih</label>
+        </div>
+
+        <!-- Soal 11 -->
+        <div class="question-block">
+            <div class="question-text">11. Alternatif jajanan lebih sehat pengganti gorengan adalah...</div>
+            <label class="option-label"><input type="radio" name="q11" value="0" required> a. Sosis goreng dan nugget goreng</label>
+            <label class="option-label"><input type="radio" name="q11" value="0"> b. Kripik pedas berlemak</label>
+            <label class="option-label"><input type="radio" name="q11" value="1"> c. Buah potong, edamame, atau kacang rebus</label>
+            <label class="option-label"><input type="radio" name="q11" value="0"> d. Mie goreng instan</label>
+        </div>
+
+        <!-- Soal 12 -->
+        <div class="question-block">
+            <div class="question-text">12. Ketika membeli jajanan kemasan, hal pertama yang perlu diperhatikan agar tidak memilih produk tinggi lemak adalah...</div>
+            <label class="option-label"><input type="radio" name="q12" value="0" required> a. Melihat warna kemasan menarik</label>
+            <label class="option-label"><input type="radio" name="q12" value="0"> b. Melihat harga termurah</label>
+            <label class="option-label"><input type="radio" name="q12" value="1"> c. Memeriksa tabel informasi nilai gizi kolom lemak total</label>
+            <label class="option-label"><input type="radio" name="q12" value="0"> d. Memilih yang paling terkenal</label>
+        </div>
+
+        <!-- Soal 13 -->
+        <div class="question-block">
+            <div class="question-text">13. Jika pada label kemasan tertulis lemak total 20 gram per sajian, artinya produk tersebut...</div>
+            <label class="option-label"><input type="radio" name="q13" value="0" required> a. Rendah lemak dan aman dikonsumsi setiap hari</label>
+            <label class="option-label"><input type="radio" name="q13" value="1"> b. Mengandung lemak cukup tinggi sehingga perlu dibatasi</label>
+            <label class="option-label"><input type="radio" name="q13" value="0"> c. Tidak mengandung lemak jenuh</label>
+            <label class="option-label"><input type="radio" name="q13" value="0"> d. Bebas dari lemak trans</label>
+        </div>
+
+        <!-- Soal 14 -->
+        <div class="question-block">
+            <div class="question-text">14. Salah satu dampak jangka panjang konsumsi jajanan tinggi lemak yang berhubungan dengan jantung adalah...</div>
+            <label class="option-label"><input type="radio" name="q14" value="1" required> a. Meningkatnya kadar kolesterol LDL dalam darah</label>
+            <label class="option-label"><input type="radio" name="q14" value="0"> b. Meningkatnya tinggi badan</label>
+            <label class="option-label"><input type="radio" name="q14" value="0"> c. Meningkatnya kecerdasan</label>
+            <label class="option-label"><input type="radio" name="q14" value="0"> d. Meningkatnya daya tahan tubuh</label>
+        </div>
+
+        <!-- Soal 15 -->
+        <div class="question-block">
+            <div class="question-text">15. Berikut ini yang termasuk upaya pencegahan obesitas akibat jajanan tinggi lemak, kecuali...</div>
+            <label class="option-label"><input type="radio" name="q15" value="0" required> a. Membatasi frekuensi makan gorengan</label>
+            <label class="option-label"><input type="radio" name="q15" value="0"> b. Memilih jajanan rebus atau panggang</label>
+            <label class="option-label"><input type="radio" name="q15" value="1"> c. Mengonsumsi gorengan setiap hari tanpa batas</label>
+            <label class="option-label"><input type="radio" name="q15" value="0"> d. Membaca label gizi sebelum membeli jajanan</label>
+        </div>
+
+        <!-- Tombol submit biru rounded -->
+        <button type="submit" id="btnSubmit" class="btn-submit">Kirim Jawaban</button>
+    </form>
+
+    <!-- BOX HASIL EVALUASI -->
+    <div id="resultBox" class="result-box">
+        <h3>Terima Kasih! Jawaban Berhasil Dikirim</h3>
+        <p class="result-item">Data Anda telah otomatis terekam ke sistem database pusat.</p>
+        <hr style="border: 0; border-top: 1px solid #4caf50; margin: 15px 0;">
+        <p class="result-item"><strong>Nama:</strong> <span id="resNama"></span></p>
+        <p class="result-item"><strong>Skor Pengetahuan:</strong> <span id="scorePengetahuan"></span>/15 (<span id="pctPengetahuan"></span>%)</p>
+        <p class="result-item"><strong>Kategori:</strong> <span id="catPengetahuan" style="font-weight: bold;"></span></p>
+    </div>
+
+    <a href="Evaluasi.html" class="back-link">← Kembali ke Menu Evaluasi</a>
+</div>
+
+<script>
+    // MASUKKAN URL WEB APP GOOGLE APPS SCRIPT ANDA DI SINI (Berakhiran /exec)
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzOyDiKhGrJ9ykvlUCmQchE-rl1SVqYKTAoTQfaGMHWSBBBsyF-oIwFKFXEmhFYjJ5NXQ/exec";
+
+    const form = document.getElementById('quizForm');
+    const resultBox = document.getElementById('resultBox');
+    const btnSubmit = document.getElementById('btnSubmit');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        btnSubmit.disabled = true;
+        btnSubmit.innerText = "Mengirim Jawaban...";
+
+        const nama = document.getElementById('nama').value;
+        const kelas = document.getElementById('kelas').value;
+        const sekolah = document.getElementById('sekolah').value;
+
+        let benarPengetahuan = 0;
+        let detailJawaban = {};
+        
+        for (let i = 1; i <= 15; i++) {
+            const q = document.querySelector(`input[name="q${i}"]:checked`);
+            if (q && q.value === "1") {
+                benarPengetahuan++;
+                detailJawaban[`Soal_${i}`] = "Benar";
+            } else {
+                detailJawaban[`Soal_${i}`] = "Salah";
+            }
+        }
+        const persentasePengetahuan = Math.round((benarPengetahuan / 15) * 100);
+        
+        let katPengetahuan = "";
+        if (persentasePengetahuan >= 76) { katPengetahuan = "Baik"; }
+        else if (persentasePengetahuan >= 56) { katPengetahuan = "Cukup"; }
+        else { katPengetahuan = "Kurang"; }
+
+        // Paket data JSON untuk dikirim ke Apps Script
+        const payload = {
+            waktu: new Date().toLocaleString("id-ID"),
+            nama: nama,
+            kelas: kelas,
+            sekolah: sekolah,
+            skor: benarPengetahuan,
+            persentase: persentasePengetahuan,
+            kategori: katPengetahuan,
+            jawaban: detailJawaban
+        };
+
+        // Kirim data ke Google Sheets
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        })
+        .then(() => {
+            document.getElementById('resNama').innerText = nama;
+            document.getElementById('scorePengetahuan').innerText = benarPengetahuan;
+            document.getElementById('pctPengetahuan').innerText = persentasePengetahuan;
+            document.getElementById('catPengetahuan').innerText = katPengetahuan;
+
+            form.reset();
+            btnSubmit.innerText = "Selesai Dikirim";
+            resultBox.style.display = 'block';
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+        })
+        .catch(err => {
+            alert("Terjadi kesalahan koneksi internet. Silakan coba lagi.");
+            btnSubmit.disabled = false;
+            btnSubmit.innerText = "Kirim Jawaban";
+            console.error(err);
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Edukasi | Smart-Eater</title>
+    <style>
+        body { font-family: sans-serif; background: #fff5ee; padding: 20px; }
+        .card { background: white; max-width: 600px; margin: auto; padding: 30px; border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 15px; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        td, th { border: 1px solid #ddd; padding: 8px; }
+        .btn-submit { width: 100%; padding: 15px; background: #3498db; color: white; border: none; cursor: pointer; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Kuesioner Sikap Gizi Seimbang</h1>
+    <form id="sikapForm">
+        <div class="form-group"><label>Nama:</label><input type="text" id="nama" required></div>
+        <div class="form-group"><label>Kelas:</label><input type="text" id="kelas" required></div>
+        
+        <div class="form-group">
+            <label>Sekolah:</label>
+            <select id="sekolah" required>
+                <option value="">-- Pilih Sekolah --</option>
+                <option value="SMP N 1 Gamping">SMP N 1 Gamping</option>
+                <option value="SMP N 4 Gamping">SMP N 4 Gamping</option>
+            </select>
+        </div>
+        
+        <table id="questionTable"></table>
+        <button type="submit" class="btn-submit">Kirim Jawaban</button>
+    </form>
+    <div id="resultBox" style="display:none; margin-top:20px; padding:15px; background:#e8f5e9;">
+        <h3>Hasil: <span id="catSikap"></span></h3>
+        <p>Total Skor: <span id="scoreSikap"></span> / 60</p>
+    </div>
+    
+    <a href="Evaluasi.html" class="back-link">← Kembali ke Menu Evaluasi</a>
+    
+</div>
+
+<script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqxoqIO9b9HW0EsV18QOOyMU_0oAPFJlTCD-0OJXxPIOxOCE_FzbhNN-3_22c8LghXTg/exec";
+
+    // ... (kode const questions dan loop tabel tetap sama)
+    const questions = [
+        "Saya percaya mengonsumsi gorengan setiap hari dapat menyebabkan berat badan berlebih.",
+        "Menurut saya, jajanan tinggi lemak berbahaya bagi kesehatan.",
+        "Mengonsumsi gorengan setiap hari tidak berdampak buruk. (-)",
+        "Saya bersedia mengurangi konsumsi gorengan demi kesehatan.",
+        "Saya lebih memilih membawa bekal sehat daripada jajan.",
+        "Saya tidak perlu membatasi jajanan selama masih sehat. (-)",
+        "Saya mendukung pilihan jajanan sehat di kantin.",
+        "Remaja perlu diajarkan memilih jajanan rendah lemak.",
+        "Gorengan lebih enak dan tetap jadi pilihan utama. (-)",
+        "Penting memeriksa nilai gizi sebelum membeli jajanan.",
+        "Saya bersedia memilih jajanan rendah lemak meski sedikit mahal.",
+        "Membaca label gizi tidak perlu dan buang waktu. (-)",
+        "Saya khawatir konsumsi lemak tinggi menyebabkan penyakit masa depan.",
+        "Saya perlu mengingatkan teman untuk mengurangi gorengan.",
+        "Dampak kesehatan jajanan adalah urusan nanti saja. (-)"
+    ];
+
+    const table = document.getElementById('questionTable');
+    questions.forEach((q, i) => {
+        const isNeg = q.includes("(-)");
+        table.innerHTML += `<tr><td>${i+1}</td><td>${q}</td>
+            <td><input type="radio" name="s${i}" value="${isNeg ? 1 : 4}" required> SS</td>
+            <td><input type="radio" name="s${i}" value="${isNeg ? 2 : 3}"> S</td>
+            <td><input type="radio" name="s${i}" value="${isNeg ? 3 : 2}"> TS</td>
+            <td><input type="radio" name="s${i}" value="${isNeg ? 4 : 1}"> STS</td></tr>`;
+    });
+
+    document.getElementById('sikapForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        let total = 0;
+        for (let i = 0; i < 15; i++) total += parseInt(document.querySelector(`input[name="s${i}"]:checked`).value);
+        
+        const data = {
+            waktu: new Date().toLocaleString(),
+            nama: document.getElementById('nama').value,
+            kelas: document.getElementById('kelas').value,
+            sekolah: document.getElementById('sekolah').value,
+            skor: total,
+            kategori: total >= 37.5 ? "Positif" : "Negatif"
+        };
+
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        }).then(() => {
+            document.getElementById('scoreSikap').innerText = total;
+            document.getElementById('catSikap').innerText = data.kategori;
+            document.getElementById('resultBox').style.display = 'block';
+            alert("Data berhasil terkirim!");
+        });
+    });
+</script>
+</body>
+</html>
